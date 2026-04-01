@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Complete Notes – Apna College</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161923;
+    --surface2: #1e2433;
+    --border: #2a3147;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --accent3: #34d399;
+    --accent4: #fb923c;
+    --accent5: #f472b6;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --code-bg: #0a0c10;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0d0f14 0%, #141928 50%, #0d1220 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56,189,248,0.08), transparent);
+    pointer-events: none;
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(56,189,248,0.12);
+    border: 1px solid rgba(56,189,248,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  header p {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* TABLE OF CONTENTS */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+  }
+  .toc h2 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+  }
+  .toc ol {
+    columns: 2;
+    column-gap: 32px;
+    padding-left: 18px;
+  }
+  .toc li {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--accent); }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 56px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* SUBSECTION */
+  .sub {
+    margin-bottom: 32px;
+  }
+  .sub h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent3);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub h3::before {
+    content: '▸';
+    color: var(--accent3);
+    font-size: 10px;
+  }
+
+  p { color: var(--text); margin-bottom: 10px; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .code-label {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 7px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .code-label span.dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block;
+  }
+  .code-label .d1 { background: #ff5f57; }
+  .code-label .d2 { background: #febc2e; }
+  .code-label .d3 { background: #28c840; }
+  pre {
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #e2e8f0;
+  }
+
+  /* Syntax colors */
+  .p  { color: #f472b6; } /* property */
+  .v  { color: #34d399; } /* value */
+  .s  { color: #38bdf8; } /* selector */
+  .c  { color: #64748b; font-style: italic; } /* comment */
+  .k  { color: #818cf8; } /* keyword/at-rule */
+  .n  { color: #fb923c; } /* number/unit */
+  .str{ color: #fbbf24; } /* string */
+
+  /* NOTE BOX */
+  .note {
+    background: rgba(56,189,248,0.06);
+    border: 1px solid rgba(56,189,248,0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 14px 0;
+  }
+  .note strong { color: var(--accent); }
+
+  .tip {
+    background: rgba(52,211,153,0.06);
+    border: 1px solid rgba(52,211,153,0.2);
+    border-left: 3px solid var(--accent3);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 14px 0;
+  }
+  .tip strong { color: var(--accent3); }
+
+  /* PROPERTY TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 14px 0;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent2);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(42,49,71,0.5);
+    color: var(--text);
+    vertical-align: top;
+  }
+  td:first-child { color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    background: rgba(129,140,248,0.12);
+    border: 1px solid rgba(129,140,248,0.25);
+    color: var(--accent2);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    margin: 2px;
+  }
+
+  /* GRID DEMO */
+  .demo-grid {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0;
+  }
+  .demo-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* SPECIFICITY VIZ */
+  .spec-row {
+    display: flex; align-items: center; gap: 12px; margin: 8px 0;
+  }
+  .spec-label { color: var(--muted); font-size: 13px; width: 160px; flex-shrink: 0; }
+  .spec-bar-wrap { flex: 1; background: var(--surface2); border-radius: 4px; height: 10px; overflow: hidden; }
+  .spec-bar { height: 100%; border-radius: 4px; }
+  .spec-val { font-family: 'JetBrains Mono'; font-size: 12px; color: var(--muted); width: 60px; text-align: right; }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  @media (max-width: 600px) {
+    .toc ol { columns: 1; }
+    header { padding: 40px 20px 36px; }
+    pre { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Apna College · Complete CSS Course</div>
+  <h1>CSS Full Notes</h1>
+  <p>Cascading Style Sheets — Beginner to Project · With Examples & Code</p>
+</header>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>📚 Table of Contents</h2>
+    <ol>
+      <li><a href="#s1">Introduction to CSS</a></li>
+      <li><a href="#s2">Selectors</a></li>
+      <li><a href="#s3">Colors & Backgrounds</a></li>
+      <li><a href="#s4">Text & Fonts</a></li>
+      <li><a href="#s5">Box Model</a></li>
+      <li><a href="#s6">Display & Visibility</a></li>
+      <li><a href="#s7">Positioning</a></li>
+      <li><a href="#s8">Flexbox</a></li>
+      <li><a href="#s9">CSS Grid</a></li>
+      <li><a href="#s10">Pseudo-classes & Pseudo-elements</a></li>
+      <li><a href="#s11">Transitions & Animations</a></li>
+      <li><a href="#s12">Media Queries (Responsive)</a></li>
+      <li><a href="#s13">CSS Variables</a></li>
+      <li><a href="#s14">Specificity & Cascade</a></li>
+    </ol>
+  </div>
+
+  <!-- ─── SECTION 1 ─── -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <h2>Introduction to CSS</h2>
+    </div>
+    <p><strong>CSS</strong> (Cascading Style Sheets) is used to style HTML elements — controlling colors, fonts, layout, spacing, and more.</p>
+
+    <div class="sub">
+      <h3>Three Ways to Add CSS</h3>
+      <table>
+        <tr><th>Method</th><th>How</th><th>When to Use</th></tr>
+        <tr><td>Inline</td><td><span class="tag">style=""</span> attribute on element</td><td>Quick one-off overrides</td></tr>
+        <tr><td>Internal</td><td><span class="tag">&lt;style&gt;</span> tag inside <span class="tag">&lt;head&gt;</span></td><td>Single page styling</td></tr>
+        <tr><td>External</td><td>Separate <span class="tag">.css</span> file linked via <span class="tag">&lt;link&gt;</span></td><td>✅ Best practice always</td></tr>
+      </table>
+
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>index.html — External CSS Link</div>
+        <pre><span class="c">&lt;!-- Inside &lt;head&gt; --&gt;</span>
+<span class="s">&lt;link</span> <span class="p">rel</span>=<span class="str">"stylesheet"</span> <span class="p">href</span>=<span class="str">"style.css"</span><span class="s">&gt;</span>
+
+<span class="c">&lt;!-- Inline Example --&gt;</span>
+<span class="s">&lt;h1</span> <span class="p">style</span>=<span class="str">"color: red; font-size: 24px;"</span><span class="s">&gt;</span>Hello<span class="s">&lt;/h1&gt;</span></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>style.css — CSS Syntax</div>
+        <pre><span class="c">/* selector { property: value; } */</span>
+
+<span class="s">h1</span> {
+  <span class="p">color</span>: <span class="v">tomato</span>;
+  <span class="p">font-size</span>: <span class="n">32px</span>;
+  <span class="p">text-align</span>: <span class="v">center</span>;
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 2 ─── -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <h2>CSS Selectors</h2>
+    </div>
+    <p>Selectors tell the browser <strong>which HTML element(s)</strong> to style.</p>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>All Selector Types</div>
+      <pre><span class="c">/* 1. Universal Selector — targets ALL elements */</span>
+<span class="s">*</span> { <span class="p">margin</span>: <span class="n">0</span>; <span class="p">padding</span>: <span class="n">0</span>; }
+
+<span class="c">/* 2. Element / Tag Selector */</span>
+<span class="s">p</span>  { <span class="p">color</span>: <span class="v">gray</span>; }
+<span class="s">h2</span> { <span class="p">font-size</span>: <span class="n">24px</span>; }
+
+<span class="c">/* 3. Class Selector  (reusable, starts with .) */</span>
+<span class="s">.card</span>  { <span class="p">background</span>: <span class="v">white</span>; <span class="p">padding</span>: <span class="n">20px</span>; }
+<span class="s">.btn</span>   { <span class="p">border-radius</span>: <span class="n">8px</span>; }
+
+<span class="c">/* 4. ID Selector  (unique, starts with #) */</span>
+<span class="s">#header</span>  { <span class="p">background</span>: <span class="v">navy</span>; }
+<span class="s">#logo</span>    { <span class="p">width</span>: <span class="n">120px</span>; }
+
+<span class="c">/* 5. Group Selector — apply same styles to many */</span>
+<span class="s">h1, h2, h3</span> { <span class="p">font-family</span>: <span class="v">Arial</span>; }
+
+<span class="c">/* 6. Descendant Selector — div containing p */</span>
+<span class="s">div p</span>      { <span class="p">color</span>: <span class="v">blue</span>; }
+
+<span class="c">/* 7. Child Selector — direct child only */</span>
+<span class="s">ul > li</span>    { <span class="p">list-style</span>: <span class="v">none</span>; }
+
+<span class="c">/* 8. Attribute Selector */</span>
+<span class="s">input[type="text"]</span> { <span class="p">border</span>: <span class="n">1px</span> <span class="v">solid #ccc</span>; }</pre>
+    </div>
+
+    <div class="note"><strong>💡 Tip:</strong> Use <strong>classes</strong> for reusable styles, <strong>IDs</strong> only for unique elements (IDs are also used for JS/anchor links).</div>
+  </div>
+
+  <!-- ─── SECTION 3 ─── -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <h2>Colors & Backgrounds</h2>
+    </div>
+
+    <div class="sub">
+      <h3>Color Values</h3>
+      <table>
+        <tr><th>Format</th><th>Example</th><th>Notes</th></tr>
+        <tr><td>Named</td><td>red, tomato, skyblue</td><td>Easy, limited palette</td></tr>
+        <tr><td>HEX</td><td>#ff5733</td><td>Most commonly used</td></tr>
+        <tr><td>RGB</td><td>rgb(255, 87, 51)</td><td>Red, Green, Blue 0–255</td></tr>
+        <tr><td>RGBA</td><td>rgba(255,87,51, 0.5)</td><td>Last value = opacity 0–1</td></tr>
+        <tr><td>HSL</td><td>hsl(11, 100%, 60%)</td><td>Hue, Saturation, Lightness</td></tr>
+      </table>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Background Properties</div>
+      <pre><span class="s">div</span> {
+  <span class="c">/* Solid color */</span>
+  <span class="p">background-color</span>: <span class="v">#f0f0f0</span>;
+
+  <span class="c">/* Image */</span>
+  <span class="p">background-image</span>: <span class="v">url("bg.jpg")</span>;
+  <span class="p">background-size</span>: <span class="v">cover</span>;       <span class="c">/* cover | contain | 100% */</span>
+  <span class="p">background-position</span>: <span class="v">center</span>;
+  <span class="p">background-repeat</span>: <span class="v">no-repeat</span>;
+
+  <span class="c">/* Gradient */</span>
+  <span class="p">background</span>: <span class="v">linear-gradient(to right, #ff5733, #ffd700)</span>;
+  <span class="p">background</span>: <span class="v">radial-gradient(circle, #ff5733, #fff)</span>;
+
+  <span class="c">/* Shorthand */</span>
+  <span class="p">background</span>: <span class="v">url("img.jpg") center/cover no-repeat</span>;
+}</pre>
+    </div>
+
+    <div class="tip"><strong>✅ Remember:</strong> <code>background-size: cover</code> fills the whole element without distortion. Use it for hero sections.</div>
+  </div>
+
+  <!-- ─── SECTION 4 ─── -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <h2>Text & Fonts</h2>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Text Properties</div>
+      <pre><span class="s">p</span> {
+  <span class="p">color</span>: <span class="v">#333</span>;
+  <span class="p">font-size</span>: <span class="n">16px</span>;           <span class="c">/* px | em | rem | % */</span>
+  <span class="p">font-weight</span>: <span class="n">700</span>;          <span class="c">/* 100–900 or bold/normal */</span>
+  <span class="p">font-style</span>: <span class="v">italic</span>;
+  <span class="p">font-family</span>: <span class="str">'Roboto'</span>, <span class="v">sans-serif</span>;
+
+  <span class="p">text-align</span>: <span class="v">center</span>;        <span class="c">/* left | right | center | justify */</span>
+  <span class="p">text-decoration</span>: <span class="v">underline</span>; <span class="c">/* none | line-through | overline */</span>
+  <span class="p">text-transform</span>: <span class="v">uppercase</span>; <span class="c">/* lowercase | capitalize */</span>
+  <span class="p">letter-spacing</span>: <span class="n">2px</span>;
+  <span class="p">line-height</span>: <span class="n">1.6</span>;
+  <span class="p">word-spacing</span>: <span class="n">4px</span>;
+  <span class="p">text-shadow</span>: <span class="v">2px 2px 4px rgba(0,0,0,0.3)</span>;
+}</pre>
+    </div>
+
+    <div class="sub">
+      <h3>Google Fonts</h3>
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Using Google Fonts</div>
+        <pre><span class="c">&lt;!-- Step 1: Add in &lt;head&gt; --&gt;</span>
+<span class="s">&lt;link</span> <span class="p">href</span>=<span class="str">"https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"</span> <span class="p">rel</span>=<span class="str">"stylesheet"</span><span class="s">&gt;</span>
+
+<span class="c">/* Step 2: Use in CSS */</span>
+<span class="s">body</span> {
+  <span class="p">font-family</span>: <span class="str">'Poppins'</span>, <span class="v">sans-serif</span>;
+}</pre>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Units Cheat Sheet</h3>
+      <table>
+        <tr><th>Unit</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>px</td><td>Fixed pixels</td><td>font-size: 16px</td></tr>
+        <tr><td>em</td><td>Relative to parent font-size</td><td>padding: 1.5em</td></tr>
+        <tr><td>rem</td><td>Relative to root (html) font-size</td><td>margin: 2rem</td></tr>
+        <tr><td>%</td><td>Relative to parent</td><td>width: 50%</td></tr>
+        <tr><td>vw / vh</td><td>% of viewport width / height</td><td>height: 100vh</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 5 ─── -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <h2>Box Model</h2>
+    </div>
+    <p>Every HTML element is a <strong>rectangular box</strong>. The box model describes how that box is sized and spaced.</p>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Box Model Diagram (as CSS)</div>
+      <pre><span class="s">.box</span> {
+  <span class="c">/* Content — the actual content area */</span>
+  <span class="p">width</span>: <span class="n">200px</span>;
+  <span class="p">height</span>: <span class="n">100px</span>;
+
+  <span class="c">/* Padding — space INSIDE the border */</span>
+  <span class="p">padding</span>: <span class="n">20px</span>;               <span class="c">/* all sides */</span>
+  <span class="p">padding</span>: <span class="n">10px 20px</span>;          <span class="c">/* top/bottom  left/right */</span>
+  <span class="p">padding</span>: <span class="n">5px 10px 15px 20px</span>;<span class="c">/* top right bottom left (clockwise) */</span>
+
+  <span class="c">/* Border — the line around the element */</span>
+  <span class="p">border</span>: <span class="n">2px</span> <span class="v">solid black</span>;
+  <span class="p">border-radius</span>: <span class="n">8px</span>;          <span class="c">/* rounded corners */</span>
+
+  <span class="c">/* Margin — space OUTSIDE the border */</span>
+  <span class="p">margin</span>: <span class="n">20px</span>;
+  <span class="p">margin</span>: <span class="n">0 auto</span>;              <span class="c">/* center horizontally */</span>
+}</pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>box-sizing — VERY Important!</div>
+      <pre><span class="c">/* Default: width = content only (padding/border ADDED on top) */</span>
+<span class="s">.default</span> { <span class="p">width</span>: <span class="n">200px</span>; <span class="p">padding</span>: <span class="n">20px</span>; } <span class="c">/* total = 240px */</span>
+
+<span class="c">/* border-box: width INCLUDES padding & border (PREFERRED) */</span>
+<span class="s">*</span> {
+  <span class="p">box-sizing</span>: <span class="v">border-box</span>; <span class="c">/* Add this globally! */</span>
+}
+<span class="s">.fixed</span> { <span class="p">width</span>: <span class="n">200px</span>; <span class="p">padding</span>: <span class="n">20px</span>; } <span class="c">/* total = 200px */</span></pre>
+    </div>
+
+    <div class="note"><strong>⭐ Always</strong> add <code>* { box-sizing: border-box; }</code> at the top of every CSS file. It makes sizing predictable.</div>
+  </div>
+
+  <!-- ─── SECTION 6 ─── -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <h2>Display & Visibility</h2>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>display property</div>
+      <pre><span class="s">.block-el</span>   { <span class="p">display</span>: <span class="v">block</span>; }         <span class="c">/* full width, new line (div, p, h1) */</span>
+<span class="s">.inline-el</span>  { <span class="p">display</span>: <span class="v">inline</span>; }        <span class="c">/* fits content, no width/height (span, a) */</span>
+<span class="s">.iblock-el</span>  { <span class="p">display</span>: <span class="v">inline-block</span>; }  <span class="c">/* inline but supports width/height */</span>
+<span class="s">.flex-el</span>    { <span class="p">display</span>: <span class="v">flex</span>; }          <span class="c">/* flexbox layout */</span>
+<span class="s">.grid-el</span>    { <span class="p">display</span>: <span class="v">grid</span>; }          <span class="c">/* grid layout */</span>
+<span class="s">.none-el</span>    { <span class="p">display</span>: <span class="v">none</span>; }          <span class="c">/* completely removed from layout */</span></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>visibility vs display</div>
+      <pre><span class="s">.hidden1</span> { <span class="p">display</span>: <span class="v">none</span>; }       <span class="c">/* removed — takes NO space */</span>
+<span class="s">.hidden2</span> { <span class="p">visibility</span>: <span class="v">hidden</span>; }  <span class="c">/* invisible — still takes space */</span>
+<span class="s">.hidden3</span> { <span class="p">opacity</span>: <span class="n">0</span>; }          <span class="c">/* transparent — still takes space + clickable! */</span></pre>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 7 ─── -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <h2>Positioning</h2>
+    </div>
+    <p>The <code>position</code> property controls how an element is placed in the page.</p>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>All Position Values</div>
+      <pre><span class="c">/* STATIC (default) — normal flow, top/left/etc. have NO effect */</span>
+<span class="s">.static</span>   { <span class="p">position</span>: <span class="v">static</span>; }
+
+<span class="c">/* RELATIVE — offset from its NORMAL position, keeps its space */</span>
+<span class="s">.relative</span> {
+  <span class="p">position</span>: <span class="v">relative</span>;
+  <span class="p">top</span>: <span class="n">10px</span>;   <span class="c">/* moves 10px DOWN from normal position */</span>
+  <span class="p">left</span>: <span class="n">20px</span>;  <span class="c">/* moves 20px RIGHT */</span>
+}
+
+<span class="c">/* ABSOLUTE — removed from flow, positioned relative to nearest
+   positioned ancestor (not static) */</span>
+<span class="s">.parent</span>   { <span class="p">position</span>: <span class="v">relative</span>; }  <span class="c">/* anchor for child */</span>
+<span class="s">.absolute</span> {
+  <span class="p">position</span>: <span class="v">absolute</span>;
+  <span class="p">top</span>: <span class="n">0</span>; <span class="p">right</span>: <span class="n">0</span>;  <span class="c">/* top-right corner of parent */</span>
+}
+
+<span class="c">/* FIXED — relative to the VIEWPORT, stays on scroll */</span>
+<span class="s">.navbar</span>   {
+  <span class="p">position</span>: <span class="v">fixed</span>;
+  <span class="p">top</span>: <span class="n">0</span>; <span class="p">left</span>: <span class="n">0</span>; <span class="p">width</span>: <span class="n">100%</span>;
+}
+
+<span class="c">/* STICKY — relative until scroll threshold, then fixed */</span>
+<span class="s">.sticky-header</span> {
+  <span class="p">position</span>: <span class="v">sticky</span>;
+  <span class="p">top</span>: <span class="n">0</span>;  <span class="c">/* sticks when it reaches 0px from top */</span>
+}</pre>
+    </div>
+
+    <div class="sub">
+      <h3>z-index (stacking order)</h3>
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>z-index</div>
+        <pre><span class="c">/* Higher z-index = on top. Only works on positioned elements */</span>
+<span class="s">.modal</span>    { <span class="p">position</span>: <span class="v">fixed</span>; <span class="p">z-index</span>: <span class="n">1000</span>; }
+<span class="s">.overlay</span>  { <span class="p">position</span>: <span class="v">fixed</span>; <span class="p">z-index</span>: <span class="n">999</span>; }
+<span class="s">.content</span>  { <span class="p">position</span>: <span class="v">relative</span>; <span class="p">z-index</span>: <span class="n">1</span>; }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 8 ─── -->
+  <div class="section" id="s8">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <h2>Flexbox</h2>
+    </div>
+    <p>Flexbox is a <strong>one-dimensional</strong> layout system (row or column). Apply it on the <strong>parent/container</strong>.</p>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Container Properties (Parent)</div>
+      <pre><span class="s">.flex-container</span> {
+  <span class="p">display</span>: <span class="v">flex</span>;
+
+  <span class="c">/* Direction */</span>
+  <span class="p">flex-direction</span>: <span class="v">row</span>;            <span class="c">/* row (default) | column | row-reverse */</span>
+
+  <span class="c">/* Main axis alignment (horizontal if row) */</span>
+  <span class="p">justify-content</span>: <span class="v">center</span>;        <span class="c">/* flex-start | flex-end | center | space-between | space-around | space-evenly */</span>
+
+  <span class="c">/* Cross axis alignment (vertical if row) */</span>
+  <span class="p">align-items</span>: <span class="v">center</span>;            <span class="c">/* flex-start | flex-end | center | stretch | baseline */</span>
+
+  <span class="c">/* Wrapping */</span>
+  <span class="p">flex-wrap</span>: <span class="v">wrap</span>;                <span class="c">/* nowrap | wrap | wrap-reverse */</span>
+
+  <span class="c">/* Gap between items */</span>
+  <span class="p">gap</span>: <span class="n">16px</span>;                      <span class="c">/* shorthand for row-gap + column-gap */</span>
+}</pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Item Properties (Children)</div>
+      <pre><span class="s">.flex-item</span> {
+  <span class="p">flex-grow</span>: <span class="n">1</span>;     <span class="c">/* how much item grows to fill space (0 = don't grow) */</span>
+  <span class="p">flex-shrink</span>: <span class="n">1</span>;   <span class="c">/* how much item shrinks (0 = don't shrink) */</span>
+  <span class="p">flex-basis</span>: <span class="n">200px</span>;<span class="c">/* default size before grow/shrink */</span>
+
+  <span class="c">/* Shorthand: flex: grow shrink basis */</span>
+  <span class="p">flex</span>: <span class="n">1 1 200px</span>;
+  <span class="p">flex</span>: <span class="n">1</span>;           <span class="c">/* grow and fill available space equally */</span>
+
+  <span class="c">/* Align individual item, overrides align-items */</span>
+  <span class="p">align-self</span>: <span class="v">flex-end</span>;
+  <span class="p">order</span>: <span class="n">2</span>;          <span class="c">/* change visual order (default: 0) */</span>
+}</pre>
+    </div>
+
+    <div class="tip"><strong>✅ Center anything with Flexbox:</strong><br>
+    <code>display: flex; justify-content: center; align-items: center;</code></div>
+  </div>
+
+  <!-- ─── SECTION 9 ─── -->
+  <div class="section" id="s9">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <h2>CSS Grid</h2>
+    </div>
+    <p>Grid is a <strong>two-dimensional</strong> layout system (rows AND columns). Perfect for page layouts.</p>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Grid Container</div>
+      <pre><span class="s">.grid-container</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+
+  <span class="c">/* Define columns: 3 equal columns */</span>
+  <span class="p">grid-template-columns</span>: <span class="n">1fr 1fr 1fr</span>;
+  <span class="p">grid-template-columns</span>: <span class="v">repeat(3, 1fr)</span>;      <span class="c">/* same thing */</span>
+  <span class="p">grid-template-columns</span>: <span class="n">200px 1fr 200px</span>;    <span class="c">/* sidebar layout */</span>
+  <span class="p">grid-template-columns</span>: <span class="v">repeat(auto-fit, minmax(200px, 1fr))</span>; <span class="c">/* responsive! */</span>
+
+  <span class="c">/* Define rows */</span>
+  <span class="p">grid-template-rows</span>: <span class="v">auto 1fr auto</span>;         <span class="c">/* header, content, footer */</span>
+
+  <span class="c">/* Gap */</span>
+  <span class="p">gap</span>: <span class="n">20px</span>;
+  <span class="p">column-gap</span>: <span class="n">16px</span>; <span class="p">row-gap</span>: <span class="n">24px</span>;
+
+  <span class="c">/* Alignment */</span>
+  <span class="p">justify-items</span>: <span class="v">center</span>;
+  <span class="p">align-items</span>: <span class="v">center</span>;
+}</pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Grid Item Placement</div>
+      <pre><span class="s">.item-a</span> {
+  <span class="c">/* Span across columns */</span>
+  <span class="p">grid-column</span>: <span class="v">1 / 3</span>;       <span class="c">/* from line 1 to line 3 (spans 2 columns) */</span>
+  <span class="p">grid-column</span>: <span class="v">span 2</span>;      <span class="c">/* same: spans 2 columns */</span>
+  <span class="p">grid-row</span>: <span class="v">1 / 2</span>;
+
+  <span class="c">/* Named areas */</span>
+}
+
+<span class="c">/* Named Template Areas */</span>
+<span class="s">.layout</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-areas</span>:
+    <span class="str">"header header"</span>
+    <span class="str">"sidebar main"</span>
+    <span class="str">"footer footer"</span>;
+  <span class="p">grid-template-columns</span>: <span class="n">200px 1fr</span>;
+}
+<span class="s">.header</span>  { <span class="p">grid-area</span>: <span class="v">header</span>; }
+<span class="s">.sidebar</span> { <span class="p">grid-area</span>: <span class="v">sidebar</span>; }
+<span class="s">.main</span>    { <span class="p">grid-area</span>: <span class="v">main</span>; }
+<span class="s">.footer</span>  { <span class="p">grid-area</span>: <span class="v">footer</span>; }</pre>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 10 ─── -->
+  <div class="section" id="s10">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <h2>Pseudo-classes & Pseudo-elements</h2>
+    </div>
+
+    <div class="sub">
+      <h3>Pseudo-classes (state-based, single colon)</h3>
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Pseudo-classes</div>
+        <pre><span class="s">a:hover</span>         { <span class="p">color</span>: <span class="v">blue</span>; }          <span class="c">/* mouse over */</span>
+<span class="s">a:visited</span>       { <span class="p">color</span>: <span class="v">purple</span>; }        <span class="c">/* visited link */</span>
+<span class="s">button:active</span>   { <span class="p">transform</span>: <span class="v">scale(0.95)</span>; } <span class="c">/* while clicking */</span>
+<span class="s">input:focus</span>     { <span class="p">border-color</span>: <span class="v">blue</span>; }   <span class="c">/* focused input */</span>
+<span class="s">input:disabled</span>  { <span class="p">opacity</span>: <span class="n">0.5</span>; }
+
+<span class="c">/* Structural */</span>
+<span class="s">li:first-child</span>  { <span class="p">font-weight</span>: <span class="v">bold</span>; }
+<span class="s">li:last-child</span>   { <span class="p">margin-bottom</span>: <span class="n">0</span>; }
+<span class="s">li:nth-child(2)</span> { <span class="p">color</span>: <span class="v">red</span>; }          <span class="c">/* 2nd item */</span>
+<span class="s">li:nth-child(odd)</span>  { <span class="p">background</span>: <span class="v">#f9f9f9</span>; }
+<span class="s">li:nth-child(even)</span> { <span class="p">background</span>: <span class="v">#fff</span>; }
+<span class="s">p:not(.special)</span>    { <span class="p">color</span>: <span class="v">gray</span>; }      <span class="c">/* exclude .special */</span></pre>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Pseudo-elements (double colon)</h3>
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Pseudo-elements</div>
+        <pre><span class="c">/* First letter / first line */</span>
+<span class="s">p::first-letter</span> { <span class="p">font-size</span>: <span class="n">2em</span>; <span class="p">float</span>: <span class="v">left</span>; }
+<span class="s">p::first-line</span>   { <span class="p">font-weight</span>: <span class="v">bold</span>; }
+
+<span class="c">/* Selected text */</span>
+<span class="s">::selection</span>     { <span class="p">background</span>: <span class="v">yellow</span>; <span class="p">color</span>: <span class="v">black</span>; }
+
+<span class="c">/* ::before & ::after — insert content before/after element */</span>
+<span class="s">.card::before</span> {
+  <span class="p">content</span>: <span class="str">"★ "</span>;   <span class="c">/* content is REQUIRED */</span>
+  <span class="p">color</span>: <span class="v">gold</span>;
+}
+<span class="s">.card::after</span> {
+  <span class="p">content</span>: <span class="str">""</span>;
+  <span class="p">display</span>: <span class="v">block</span>;
+  <span class="p">width</span>: <span class="n">100%</span>;
+  <span class="p">height</span>: <span class="n">2px</span>;
+  <span class="p">background</span>: <span class="v">blue</span>;
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 11 ─── -->
+  <div class="section" id="s11">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <h2>Transitions & Animations</h2>
+    </div>
+
+    <div class="sub">
+      <h3>Transitions (hover effects)</h3>
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>transition property</div>
+        <pre><span class="s">.btn</span> {
+  <span class="p">background</span>: <span class="v">blue</span>;
+  <span class="p">color</span>: <span class="v">white</span>;
+  <span class="p">padding</span>: <span class="n">10px 20px</span>;
+
+  <span class="c">/* property  duration  timing-fn  delay */</span>
+  <span class="p">transition</span>: <span class="v">background 0.3s ease</span>;
+  <span class="p">transition</span>: <span class="v">all 0.3s ease-in-out</span>;  <span class="c">/* all properties */</span>
+  <span class="p">transition</span>: <span class="v">background 0.3s, transform 0.2s</span>; <span class="c">/* multiple */</span>
+}
+<span class="s">.btn:hover</span> {
+  <span class="p">background</span>: <span class="v">darkblue</span>;
+  <span class="p">transform</span>: <span class="v">scale(1.05)</span>;
+}
+
+<span class="c">/* Timing functions */</span>
+<span class="c">/* ease | linear | ease-in | ease-out | ease-in-out | cubic-bezier(...) */</span></pre>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Transform</h3>
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>transform functions</div>
+        <pre><span class="s">.box</span> {
+  <span class="p">transform</span>: <span class="v">translateX(50px)</span>;    <span class="c">/* move right */</span>
+  <span class="p">transform</span>: <span class="v">translateY(-20px)</span>;   <span class="c">/* move up */</span>
+  <span class="p">transform</span>: <span class="v">translate(50px, -20px)</span>; <span class="c">/* move X and Y */</span>
+  <span class="p">transform</span>: <span class="v">scale(1.5)</span>;           <span class="c">/* 150% size */</span>
+  <span class="p">transform</span>: <span class="v">rotate(45deg)</span>;        <span class="c">/* rotate */</span>
+  <span class="p">transform</span>: <span class="v">skew(10deg)</span>;          <span class="c">/* skew */</span>
+
+  <span class="c">/* Chain multiple transforms */</span>
+  <span class="p">transform</span>: <span class="v">scale(1.1) rotate(5deg) translateY(-5px)</span>;
+}</pre>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>Keyframe Animations</h3>
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>@keyframes + animation</div>
+        <pre><span class="c">/* Define the animation */</span>
+<span class="k">@keyframes</span> <span class="v">fadeIn</span> {
+  <span class="n">from</span> { <span class="p">opacity</span>: <span class="n">0</span>; <span class="p">transform</span>: <span class="v">translateY(20px)</span>; }
+  <span class="n">to</span>   { <span class="p">opacity</span>: <span class="n">1</span>; <span class="p">transform</span>: <span class="v">translateY(0)</span>; }
+}
+
+<span class="k">@keyframes</span> <span class="v">pulse</span> {
+  <span class="n">0%</span>   { <span class="p">transform</span>: <span class="v">scale(1)</span>; }
+  <span class="n">50%</span>  { <span class="p">transform</span>: <span class="v">scale(1.1)</span>; }
+  <span class="n">100%</span> { <span class="p">transform</span>: <span class="v">scale(1)</span>; }
+}
+
+<span class="c">/* Apply it */</span>
+<span class="s">.hero</span> {
+  <span class="c">/* name  duration  timing  delay  iterations  direction */</span>
+  <span class="p">animation</span>: <span class="v">fadeIn 0.6s ease-out</span>;
+  <span class="p">animation</span>: <span class="v">pulse 1.5s ease-in-out infinite</span>;
+  <span class="p">animation-fill-mode</span>: <span class="v">forwards</span>; <span class="c">/* keep final state */</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 12 ─── -->
+  <div class="section" id="s12">
+    <div class="section-header">
+      <div class="section-num">12</div>
+      <h2>Media Queries — Responsive Design</h2>
+    </div>
+    <p>Media queries apply styles <strong>only when certain conditions</strong> (like screen width) are met.</p>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Media Query Syntax & Breakpoints</div>
+      <pre><span class="c">/* Mobile First Approach (recommended) */</span>
+<span class="c">/* Write mobile styles first, then add larger breakpoints */</span>
+
+<span class="s">.container</span> {
+  <span class="p">width</span>: <span class="n">100%</span>;       <span class="c">/* mobile default */</span>
+  <span class="p">padding</span>: <span class="n">16px</span>;
+}
+
+<span class="c">/* Tablet — min-width: 768px */</span>
+<span class="k">@media</span> (<span class="p">min-width</span>: <span class="n">768px</span>) {
+  <span class="s">.container</span> { <span class="p">max-width</span>: <span class="n">720px</span>; <span class="p">margin</span>: <span class="n">0 auto</span>; }
+  <span class="s">.grid</span> { <span class="p">grid-template-columns</span>: <span class="v">repeat(2, 1fr)</span>; }
+}
+
+<span class="c">/* Desktop — min-width: 1024px */</span>
+<span class="k">@media</span> (<span class="p">min-width</span>: <span class="n">1024px</span>) {
+  <span class="s">.container</span> { <span class="p">max-width</span>: <span class="n">960px</span>; }
+  <span class="s">.grid</span> { <span class="p">grid-template-columns</span>: <span class="v">repeat(3, 1fr)</span>; }
+}
+
+<span class="c">/* Large Desktop — min-width: 1280px */</span>
+<span class="k">@media</span> (<span class="p">min-width</span>: <span class="n">1280px</span>) {
+  <span class="s">.container</span> { <span class="p">max-width</span>: <span class="n">1200px</span>; }
+}
+
+<span class="c">/* Range query */</span>
+<span class="k">@media</span> (<span class="p">min-width</span>: <span class="n">600px</span>) <span class="k">and</span> (<span class="p">max-width</span>: <span class="n">768px</span>) { ... }
+
+<span class="c">/* Dark mode */</span>
+<span class="k">@media</span> (<span class="p">prefers-color-scheme</span>: <span class="v">dark</span>) {
+  <span class="s">body</span> { <span class="p">background</span>: <span class="v">#1a1a1a</span>; <span class="p">color</span>: <span class="v">white</span>; }
+}</pre>
+    </div>
+
+    <div class="note"><strong>⭐ Don't forget:</strong> Add <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> in your HTML <code>&lt;head&gt;</code> for responsive to work on phones.</div>
+  </div>
+
+  <!-- ─── SECTION 13 ─── -->
+  <div class="section" id="s13">
+    <div class="section-header">
+      <div class="section-num">13</div>
+      <h2>CSS Variables (Custom Properties)</h2>
+    </div>
+    <p>CSS variables let you store values once and reuse them everywhere. Changing one variable updates the whole design.</p>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>CSS Variables</div>
+      <pre><span class="c">/* Define variables on :root (globally available) */</span>
+<span class="s">:root</span> {
+  <span class="p">--primary-color</span>: <span class="v">#3b82f6</span>;
+  <span class="p">--secondary-color</span>: <span class="v">#10b981</span>;
+  <span class="p">--font-size-base</span>: <span class="n">16px</span>;
+  <span class="p">--spacing-md</span>: <span class="n">16px</span>;
+  <span class="p">--border-radius</span>: <span class="n">8px</span>;
+}
+
+<span class="c">/* Use with var() */</span>
+<span class="s">.btn</span> {
+  <span class="p">background</span>: <span class="v">var(--primary-color)</span>;
+  <span class="p">padding</span>: <span class="v">var(--spacing-md)</span>;
+  <span class="p">border-radius</span>: <span class="v">var(--border-radius)</span>;
+}
+
+<span class="c">/* Fallback value */</span>
+<span class="s">.box</span> { <span class="p">color</span>: <span class="v">var(--text-color, black)</span>; }
+
+<span class="c">/* Override for a component scope */</span>
+<span class="s">.dark-section</span> {
+  <span class="p">--primary-color</span>: <span class="v">#60a5fa</span>;  <span class="c">/* only affects children */</span>
+}
+
+<span class="c">/* Update via JavaScript */</span>
+<span class="c">// document.documentElement.style.setProperty('--primary-color', '#ff0000');</span></pre>
+    </div>
+  </div>
+
+  <!-- ─── SECTION 14 ─── -->
+  <div class="section" id="s14">
+    <div class="section-header">
+      <div class="section-num">14</div>
+      <h2>Specificity & The Cascade</h2>
+    </div>
+    <p>When multiple rules target the same element, CSS decides which one "wins" using <strong>specificity</strong>.</p>
+
+    <div class="sub">
+      <h3>Specificity Hierarchy (low → high)</h3>
+      <div style="margin: 14px 0;">
+        <div class="spec-row">
+          <div class="spec-label">Universal * / combinators</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width:5%; background:#475569;"></div></div>
+          <div class="spec-val">0,0,0</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Element (h1, p, div)</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width:15%; background:#38bdf8;"></div></div>
+          <div class="spec-val">0,0,1</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Class / pseudo-class</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width:40%; background:#818cf8;"></div></div>
+          <div class="spec-val">0,1,0</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">ID (#myId)</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width:70%; background:#fb923c;"></div></div>
+          <div class="spec-val">1,0,0</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">Inline style=""</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width:90%; background:#f472b6;"></div></div>
+          <div class="spec-val">1,0,0,0</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-label">!important</div>
+          <div class="spec-bar-wrap"><div class="spec-bar" style="width:100%; background:#ef4444;"></div></div>
+          <div class="spec-val">∞</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Specificity Example</div>
+      <pre><span class="s">p</span>             { <span class="p">color</span>: <span class="v">gray</span>; }       <span class="c">/* 0,0,1 */</span>
+<span class="s">.text</span>         { <span class="p">color</span>: <span class="v">blue</span>; }       <span class="c">/* 0,1,0 — wins over p */</span>
+<span class="s">#intro</span>        { <span class="p">color</span>: <span class="v">green</span>; }      <span class="c">/* 1,0,0 — wins over .text */</span>
+<span class="s">&lt;p style="..."&gt;</span>{ <span class="p">color</span>: <span class="v">red</span>; }       <span class="c">/* wins over ID */</span>
+<span class="s">p</span>             { <span class="p">color</span>: <span class="v">purple !important</span>; } <span class="c">/* wins everything */</span>
+
+<span class="c">/* Cascade: if same specificity, LAST rule wins */</span>
+<span class="s">p</span> { <span class="p">color</span>: <span class="v">red</span>; }
+<span class="s">p</span> { <span class="p">color</span>: <span class="v">blue</span>; }  <span class="c">/* ← this wins (last declared) */</span></pre>
+    </div>
+
+    <div class="note"><strong>⚠️ Avoid !important</strong> — it breaks the cascade and makes debugging very hard. Use it only as a last resort.</div>
+
+    <hr>
+
+    <div class="sub">
+      <h3>Inheritance</h3>
+      <div class="code-block">
+        <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>inherit / initial / unset</div>
+        <pre><span class="c">/* Some properties are inherited from parent (color, font, line-height)
+   Others are NOT (border, padding, margin, width) */</span>
+
+<span class="s">body</span> { <span class="p">color</span>: <span class="v">#333</span>; }         <span class="c">/* all children inherit this color */</span>
+
+<span class="c">/* Force inheritance */</span>
+<span class="s">.child</span> { <span class="p">border</span>: <span class="v">inherit</span>; }
+
+<span class="c">/* Reset to browser default */</span>
+<span class="s">.reset</span> { <span class="p">color</span>: <span class="v">initial</span>; }
+
+<span class="c">/* inherit if inheritable, initial if not */</span>
+<span class="s">.clear</span>  { <span class="p">all</span>: <span class="v">unset</span>; }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background: linear-gradient(135deg, var(--accent4), var(--accent5));">★</div>
+      <h2>Quick Reference Cheat Sheet</h2>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Most Used CSS Snippets</div>
+      <pre><span class="c">/* ── Reset ──────────────────────────────────────── */</span>
+<span class="s">* </span>{ <span class="p">margin</span>: <span class="n">0</span>; <span class="p">padding</span>: <span class="n">0</span>; <span class="p">box-sizing</span>: <span class="v">border-box</span>; }
+
+<span class="c">/* ── Center a div ────────────────────────────────── */</span>
+<span class="s">.center</span> {
+  <span class="p">display</span>: <span class="v">flex</span>;
+  <span class="p">justify-content</span>: <span class="v">center</span>;
+  <span class="p">align-items</span>: <span class="v">center</span>;
+}
+
+<span class="c">/* ── Card ────────────────────────────────────────── */</span>
+<span class="s">.card</span> {
+  <span class="p">background</span>: <span class="v">white</span>;
+  <span class="p">border-radius</span>: <span class="n">12px</span>;
+  <span class="p">padding</span>: <span class="n">24px</span>;
+  <span class="p">box-shadow</span>: <span class="v">0 4px 20px rgba(0,0,0,0.08)</span>;
+}
+
+<span class="c">/* ── Full screen section ─────────────────────────── */</span>
+<span class="s">.hero</span> {
+  <span class="p">width</span>: <span class="n">100%</span>;
+  <span class="p">min-height</span>: <span class="n">100vh</span>;
+  <span class="p">display</span>: <span class="v">flex</span>;
+  <span class="p">align-items</span>: <span class="v">center</span>;
+  <span class="p">justify-content</span>: <span class="v">center</span>;
+  <span class="p">background</span>: <span class="v">url("hero.jpg") center/cover no-repeat</span>;
+}
+
+<span class="c">/* ── Responsive image ────────────────────────────── */</span>
+<span class="s">img</span> { <span class="p">max-width</span>: <span class="n">100%</span>; <span class="p">height</span>: <span class="v">auto</span>; <span class="p">display</span>: <span class="v">block</span>; }
+
+<span class="c">/* ── Button with hover ───────────────────────────── */</span>
+<span class="s">.btn</span> {
+  <span class="p">display</span>: <span class="v">inline-block</span>;
+  <span class="p">padding</span>: <span class="n">12px 28px</span>;
+  <span class="p">background</span>: <span class="v">#3b82f6</span>;
+  <span class="p">color</span>: <span class="v">white</span>;
+  <span class="p">border</span>: <span class="v">none</span>;
+  <span class="p">border-radius</span>: <span class="n">8px</span>;
+  <span class="p">cursor</span>: <span class="v">pointer</span>;
+  <span class="p">transition</span>: <span class="v">background 0.3s, transform 0.2s</span>;
+}
+<span class="s">.btn:hover</span> {
+  <span class="p">background</span>: <span class="v">#2563eb</span>;
+  <span class="p">transform</span>: <span class="v">translateY(-2px)</span>;
+}
+
+<span class="c">/* ── Overlay ─────────────────────────────────────── */</span>
+<span class="s">.overlay</span> {
+  <span class="p">position</span>: <span class="v">absolute</span>;
+  <span class="p">inset</span>: <span class="n">0</span>;  <span class="c">/* shorthand for top/right/bottom/left: 0 */</span>
+  <span class="p">background</span>: <span class="v">rgba(0,0,0,0.5)</span>;
+}
+
+<span class="c">/* ── Truncate text ───────────────────────────────── */</span>
+<span class="s">.truncate</span> {
+  <span class="p">white-space</span>: <span class="v">nowrap</span>;
+  <span class="p">overflow</span>: <span class="v">hidden</span>;
+  <span class="p">text-overflow</span>: <span class="v">ellipsis</span>;
+}</pre>
+    </div>
+
+    <div class="tip"><strong>🎯 Project Checklist:</strong> Reset → Variables → Typography → Layout (Flex/Grid) → Components → Hover Effects → Media Queries</div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning CSS</title>
+
+     <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            background-color: rgb(16, 147, 247);
+        }
+
+
+
+      .navbar {
+    background-color: #0f1111;
+    color: white;
+    border: solid 4px white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 10px;
+      }
+
+      .navbar h1 {
+    color: rgb(239, 199, 0);
+    font-size: 25px;
+      }
+
+      .search-bar {
+    background-color: #f08804;
+    padding: 5px;      
+        }
+
+        .Searchbutton {            
+    background: rgb(247, 227, 6);
+    color: white;
+    border: none;
+    padding: 5px 10px;  
+    cursor: pointer;
+        }
+
+        .nav-links {
+    list-style: none;       
+    display: flex;
+    gap: 200px;
+        }
+
+       
+
+
+
+      
+        
+    </style>
+
+</head>
+<body>
+
+
+    <!-- Nav bar for practice task -->
+
+    <nav class="navbar">
+
+        <div>
+            <h1>amazon.in</h1>
+        </div>
+        <ul class ="nav-links">
+          <li>Account</li>
+          <li>My Cart</li>
+          <li>Contact Us</li>
+        
+        </ul>
+
+        <div class="Search Bar">
+            <input type="text" placeholder="Search Amazon in">
+         <button class="Searchbutton" type="submit">Search</button>
+         </div>
+        </nav>
+        
+
+   
+
+
+</body>
+</html>
