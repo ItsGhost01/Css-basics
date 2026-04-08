@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <style>
+      #container {
+        border: 2px solid black;
+        height: 500px;
+        width: 500px;
+        display: grid;
+        grid-template-columns: 250px 250px ;
+      }
+
+      .item {
+        border: 3px solid black;
+        height: 100px;
+        width: 100px;
+      }
+
+      .item1 {
+        background-color: rgb(255, 0, 0, 0.5);
+           
+      }
+        .item2 {
+            background-color: rgb(0, 255, 0, 0.5);
+
+            grid-row: 1/2;
+            grid-column: 2/3;
+        }
+        .item3 {
+            background-color: rgb(0, 0, 255, 0.5);
+            grid-row: 2/3;
+            grid-column: 1/2;
+        }
+        .item4 {
+            background-color: rgb(255, 255, 0, 0.5);
+    
+        }
+        .item5 {
+            background-color: rgb(255, 0, 255, 0.5);
+        }
+
+    </style>
+
+    <h1>My Flexbox Page</h1>
+
+    <div id="container">
+      <div class="item item1">Item 1</div>
+      <div class="item item2">Item 2</div>
+      <div class="item item3">Item 3</div>
+      <div class="item item4">Item 4</div>
+      <div class="item item5">Item 5</div>
+    </div>
+  </body>
+</html>
